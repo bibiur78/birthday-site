@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift for Rahat 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif;}
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ffd6ea,#e9d6ff,#fff1c7,#d6f7ff);
+background-size:400% 400%;
+animation:bg 14s ease infinite;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* START SCREEN */
+#start{
+position:fixed;inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffb6d5,#d8b4ff);
+z-index:1000;
+}
+#start button{
+padding:18px 35px;
+font-size:26px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:white;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+transition:.3s;
+}
+#start button:hover{transform:scale(1.05)}
+
+/* GIFT BOX */
+#giftBox{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1.2s infinite;
+}
+@keyframes bounce{
+50%{transform:translateY(-15px)}
+}
+
+/* COUNTDOWN */
+#countdown{
+font-size:140px;
+color:white;
+text-shadow:0 0 25px white;
+display:none;
+}
+
+/* MESSAGES */
+.msg{
+display:none;
+font-size:52px;
+text-align:center;
+color:white;
+text-shadow:0 3px 20px rgba(0,0,0,.25);
+padding:30px;
+animation:fade 2s ease;
+}
+@keyframes fade{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.big{font-size:70px;font-weight:bold;}
+
+/* EFFECTS */
+.float,.confetti{
+position:fixed;inset:0;pointer-events:none;
+}
+.float span{
+position:absolute;
+animation:floatUp 8s linear infinite;
+}
+@keyframes floatUp{
+from{transform:translateY(0)}
+to{transform:translateY(-120vh);opacity:0}
+}
+
+.piece{
+position:absolute;top:-20px;
+animation:fall 4s linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+<h1 style="margin-bottom:20px;color:white;font-size:50px;">A surprise is waiting 🎁</h1>
+<div id="giftBox" onclick="openGift()">🎁</div>
+</div>
+
+<div class="float" id="float"></div>
+<div class="confetti" id="confetti"></div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="countdown">3</div>
+
+<div class="msg big">Happy Birthday Rahat 🎂💖</div>
+
+<div class="msg">Tum bohot special ho.</div>
+
+<div class="msg">Mai bohot miss karthy hu wo school time wala<br>“Urooj pata hai ajj kya howa...”</div>
+
+<div class="msg">Tum jo aye zindagi main baat ban gayi.</div>
+
+<div class="msg">Mai tumhai kabhi khona nahe chahthy.</div>
+
+<div class="msg">You have done a lot for me Thank you sm 💖</div>
+
+<div class="msg big">Forever grateful for you ✨</div>
+
+<script>
+let msgs=document.querySelectorAll('.msg');
+let countdown=document.getElementById('countdown');
+
+function openGift(){
+let music=document.getElementById('music');
+music.volume=0.4;
+music.play().catch(()=>{});
+
+document.getElementById('start').style.display='none';
+countdown.style.display='block';
+
+let c=3;
+countdown.innerText=c;
+let t=setInterval(()=>{
+c--;
+if(c>0){countdown.innerText=c;}
+else{
+clearInterval(t);
+countdown.style.display='none';
+startStory();
+}
+},1000);
+}
+
+function startStory(){
+let i=0;
+msgs[0].style.display='block';
+setInterval(()=>{
+if(i<msgs.length-1){
+msgs[i].style.display='none';
+i++;
+msgs[i].style.display='block';
+launchConfetti();
+}
+},5000);
+}
+
+function launchConfetti(){
+for(let i=0;i<60;i++){
+setTimeout(()=>{
+let c=document.createElement('div');
+c.className='piece';
+c.innerHTML=['🎉','✨','💖','🎊'][Math.floor(Math.random()*4)];
+c.style.left=Math.random()*100+'vw';
+document.getElementById('confetti').appendChild(c);
+setTimeout(()=>c.remove(),5000);
+},i*30);
+}
+}
+
+function floatHearts(){
+let f=document.createElement('span');
+f.innerHTML=['💖','✨','🌸','💕'][Math.floor(Math.random()*4)];
+f.style.left=Math.random()*100+'vw';
+f.style.fontSize=(20+Math.random()*30)+'px';
+document.getElementById('float').appendChild(f);
+setTimeout(()=>f.remove(),9000);
+}
+setInterval(floatHearts,300);
+</script>
+
+</body>
+</html>
+```
